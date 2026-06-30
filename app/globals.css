@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 80% -10%, rgba(249, 115, 22, 0.05), transparent 60%);
+    background-repeat: no-repeat;
+  }
+
+  /* Numbers feel like a terminal: tabular, never reflowing */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.28);
+    color: #fff;
+  }
+
+  /* Focus visibility — quality floor */
+  :focus-visible {
+    outline: 2px solid theme("colors.orange");
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Tracked uppercase eyebrow — the terminal label */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-label text-faint;
+  }
+
+  .panel {
+    @apply border border-line bg-surface;
+  }
+
+  /* Hairline grid backdrop for chart/table headers */
+  .rule-t {
+    @apply border-t border-line;
+  }
+}
+
+@layer utilities {
+  /* Hide number-input spinners for a cleaner terminal field */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Thin scrollbar to match the terminal feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+*::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
